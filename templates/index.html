@@ -1,0 +1,94 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>She Can Foundation</title>
+
+    <link rel="stylesheet"
+      href="{% static 'css/style.css' %}">
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <img src="{% static 'images/IMGSHECAN.jpg' %}"
+             alt="She Can Foundation"
+             class="logo"/>
+
+        <h1>SHE CAN FOUNDATION</h1>
+
+        <h2>Empowering Women Through Education</h2>
+
+        <p class="about">
+
+            She Can Foundation is dedicated to supporting
+            women and students through education,
+            skill development and community initiatives.
+
+        </p>
+
+        <button>
+            Learn More
+        </button>
+
+        <div class="form-box">
+
+            <h2>Contact Us</h2>
+
+            <form method="POST">
+
+                {% csrf_token %}
+                
+                <input
+                    type="text"
+                    name="name"
+                    placeholder="Enter Name"
+                    required>
+                
+                <input
+                    type="email"
+                    name="email"
+                    placeholder="Enter Email"
+                    required>
+                
+                <textarea
+                    name="message"
+                    placeholder="Type Message"
+                    required></textarea>
+
+                <button type="submit">
+
+                    Submit
+
+                </button>
+
+            </form>
+
+            {% if success %}
+
+            <h3 class="success">
+
+                Form Submitted Successfully
+
+            </h3>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+    <footer>
+
+        © 2026 She Can Foundation
+
+    </footer>
+
+</body>
+
+</html>
